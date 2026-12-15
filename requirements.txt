@@ -1,3 +1,5 @@
 fastapi[all]
 sqlmodel
 scalar-fastapi
+sqlalchemy[asyncio]
+asyncpg
