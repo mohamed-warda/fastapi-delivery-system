@@ -2,7 +2,7 @@ from datetime import datetime, timedelta
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from schemas import ShipmentCreate,ShipmentUpdate
+from api.schemas.shipments_dtos import ShipmentCreate,ShipmentUpdate
 from database.models import Shipment, ShipmentStatus
 
 

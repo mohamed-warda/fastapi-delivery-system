@@ -2,11 +2,10 @@ from fastapi import APIRouter
 from fastapi import  HTTPException, status
 
 from api.dependencies import ShipmentServiceDep
-from schemas import ShipmentCreate, ShipmentRead, ShipmentUpdate
+from api.schemas.shipments_dtos import ShipmentCreate, ShipmentRead, ShipmentUpdate
 router = APIRouter(
     prefix="/shipments",
     tags=["Shipments"],
-    dependencies=[ShipmentServiceDep]
 )
 
 

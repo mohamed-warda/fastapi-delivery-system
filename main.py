@@ -1,9 +1,8 @@
 from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from scalar_fastapi import get_scalar_api_reference
-from api import shipment
 from database.session import  create_db_tables
-
+from api.routers import seller, shipment
 
 
 @asynccontextmanager
@@ -18,6 +17,7 @@ app = FastAPI(
 )
 
 app.include_router(shipment.router)
+app.include_router(seller.router)
 
 
 ### Scalar API Documentation
