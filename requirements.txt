@@ -4,3 +4,5 @@ scalar-fastapi
 sqlalchemy[asyncio]
 asyncpg
 passlib[bcrypt]
+pyjwt
+redis[hiredis]

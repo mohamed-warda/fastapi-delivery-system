@@ -1,7 +1,5 @@
-﻿from pydantic import BaseModel, EmailStr
-
-
-
+from pydantic import BaseModel, EmailStr
+from uuid import UUID
 
 class BaseSeller(BaseModel):
     name: str
@@ -9,6 +7,7 @@ class BaseSeller(BaseModel):
 
 
 class SellerRead(BaseSeller):
+    id: UUID
     pass
 
 class SellerCreate(BaseSeller):

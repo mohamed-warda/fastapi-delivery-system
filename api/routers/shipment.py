@@ -1,7 +1,9 @@
+from uuid import UUID
+
 from fastapi import APIRouter
 from fastapi import  HTTPException, status
 
-from api.dependencies import ShipmentServiceDep
+from api.dependencies import ShipmentServiceDep, SellerLoggedInDep
 from api.schemas.shipments_dtos import ShipmentCreate, ShipmentRead, ShipmentUpdate
 router = APIRouter(
     prefix="/shipments",
@@ -12,7 +14,7 @@ router = APIRouter(
 
 ### Read a shipment by id
 @router.get("/", response_model=ShipmentRead)
-async def get_shipment(id: int, service: ShipmentServiceDep):
+async def get_shipment(id: UUID, service: ShipmentServiceDep , _: SellerLoggedInDep):
     # Check for shipment with given id
     shipment = await service.get(id)
 
@@ -30,8 +32,9 @@ async def get_shipment(id: int, service: ShipmentServiceDep):
 async def submit_shipment(
     shipment: ShipmentCreate,
     service: ShipmentServiceDep,
+    seller:SellerLoggedInDep
 ):
-    return await service.add(shipment)
+    return await service.add(shipment,seller)
 
 
 ### Update fields of a shipment

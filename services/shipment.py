@@ -1,9 +1,10 @@
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
+from uuid import UUID
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from api.schemas.shipments_dtos import ShipmentCreate,ShipmentUpdate
-from database.models import Shipment, ShipmentStatus
+from database.models import Shipment, ShipmentStatus, Seller
 
 
 class ShipmentService:
@@ -12,15 +13,16 @@ class ShipmentService:
         self.session = session
 
     # Get a shipment by id 
-    async def get(self, id: int) -> Shipment:
+    async def get(self, id: UUID) -> Shipment:
         return await self.session.get(Shipment, id)
 
     # Add a new shipment
-    async def add(self, shipment_create: ShipmentCreate) -> Shipment:
+    async def add(self, shipment_create: ShipmentCreate,seller:Seller) -> Shipment:
         new_shipment = Shipment(
             **shipment_create.model_dump(),
             status=ShipmentStatus.placed,
-            estimated_delivery=datetime.now() + timedelta(days=3),
+            estimated_delivery=datetime.now(timezone.utc) + timedelta(days=3),
+            seller_id=seller.id
         )
         self.session.add(new_shipment)
         await self.session.commit()
